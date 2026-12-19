@@ -1,0 +1,10 @@
+{
+  "name": "xlsx-ooxml-safe-patch",
+  "version": "1.0.0",
+  "type": "module",
+  "license": "MIT",
+  "description": "Zero-dependency surgical OOXML cell patcher for .xlsx files (preserves Excel dataValidations, mergeCells, styles, formulas & hidden sheets byte-for-byte).",
+  "scripts": {
+    "test": "node --test test/patch.test.mjs"
+  }
+}
