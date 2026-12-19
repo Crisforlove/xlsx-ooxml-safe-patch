@@ -167,6 +167,7 @@ test("no answer is invented: unconfirmed profile, missing option, incident histo
     q("Do you hold a current SOC 2 or ISO 27001 certification?"), // profile says Partial, sheet has no such option
     q("Have you experienced a security incident or breach in the last 24 months?"),
     q("Do you store credentials or API keys hardcoded in source code?"),
+    q("Is physical access logged and monitored using an auditable access control system?"),
   ]) {
     const [m] = matchQuestionsOffline([item], confirmed);
     assert.deepEqual([m.proposedAnswer, m.confidence], ["", "NEEDS REVIEW"], item.question);

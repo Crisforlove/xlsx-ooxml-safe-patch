@@ -329,7 +329,7 @@ export async function inspectXlsx(buffer) {
   }
 
   const unanswered = allQuestions.filter((q) => !q.existingAnswer).length;
-  const estHoursSaved = Number(((unanswered || allQuestions.length) * 0.07).toFixed(1)); // ~4.2 min/question
+  const estHoursSaved = Number((unanswered * 0.07).toFixed(1)); // ~4.2 min/question
 
   return {
     entries,
@@ -569,9 +569,10 @@ function matchDropdownOption(desired, options) {
   return hits.length === 1 ? hits[0] : "";
 }
 
-// "Yes" is not the reassuring answer to these, or they ask about company history. Never draft a status.
+// Never draft a status when "Yes" is the worrying answer, when the question is about company history,
+// or when it is about buildings (the sample profile only covers systems).
 const NEEDS_HUMAN =
-  /\b(have|has|had)\b.{0,60}\b(experienced|suffered|occurred|been breached|fined|litigation)\b|\bhad\b.{0,40}\b(breach(es)?|incidents?)\b|\b(past|last|previous|prior)\s+(\d+|twelve|six|two|three|five|few)?\s*(months?|years?)\b|\bany\b.{0,40}\b(breach(es)?|incidents?|exceptions?|findings|lawsuits?)\b|\b(hard-?coded|plain-?text|clear-?text|unencrypted|without|shared accounts?|default passwords?)\b/i;
+  /\b(have|has|had)\b.{0,60}\b(experienced|suffered|occurred|been breached|fined|litigation)\b|\bhad\b.{0,40}\b(breach(es)?|incidents?)\b|\b(past|last|previous|prior)\s+(\d+|twelve|six|two|three|five|few)?\s*(months?|years?)\b|\bany\b.{0,40}\b(breach(es)?|incidents?|exceptions?|findings|lawsuits?)\b|\b(hard-?coded|plain-?text|clear-?text|unencrypted|without|shared accounts?|default passwords?)\b|\bphysical(ly)?\b|\b(secure|restricted) areas?\b|\b(data cent(er|re)|office)s?\b/i;
 const SAFE_CONTRAST = /\b(rather than|instead of|and not|prohibit\w*|prevent\w*|avoid\w*|never|free of)\b/i;
 
 function escapeRegExp(s) {
